@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+train_data.zip
+train_data.csv
+test_data.csv
+*.pkl
+*.db
