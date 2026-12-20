@@ -1,0 +1,116 @@
+{
+  "n": 512,
+  "seed": 3051,
+  "step_s": 2,
+  "margin_m": 15.0,
+  "results": [
+    {
+      "dv": 0.0,
+      "fuel_g": 0.0,
+      "observed_under_limit": 426,
+      "below_with_margin": 447,
+      "min_chord_m": 3.284073287593216,
+      "nominal_difference_m": 0.08974014695213013,
+      "passed": false
+    },
+    {
+      "dv": 0.01,
+      "fuel_g": 2.317531476708368,
+      "observed_under_limit": 384,
+      "below_with_margin": 412,
+      "min_chord_m": 2.130686515265042,
+      "nominal_difference_m": 0.06940289556348489,
+      "passed": false
+    },
+    {
+      "dv": -0.01,
+      "fuel_g": 2.317531476708368,
+      "observed_under_limit": 284,
+      "below_with_margin": 309,
+      "min_chord_m": 2.783707129106425,
+      "nominal_difference_m": 0.014394796795926368,
+      "passed": false
+    },
+    {
+      "dv": 0.02,
+      "fuel_g": 4.635052211512445,
+      "observed_under_limit": 312,
+      "below_with_margin": 338,
+      "min_chord_m": 0.702736336625625,
+      "nominal_difference_m": 0.05274712127895634,
+      "passed": false
+    },
+    {
+      "dv": -0.02,
+      "fuel_g": 4.635052211512445,
+      "observed_under_limit": 65,
+      "below_with_margin": 84,
+      "min_chord_m": 36.14306124551314,
+      "nominal_difference_m": 0.092819549913429,
+      "passed": false
+    },
+    {
+      "dv": 0.04,
+      "fuel_g": 9.270061455606882,
+      "observed_under_limit": 35,
+      "below_with_margin": 39,
+      "min_chord_m": 15.257366684620566,
+      "nominal_difference_m": 0.019290791024843656,
+      "passed": false
+    },
+    {
+      "dv": -0.04,
+      "fuel_g": 9.270061455606882,
+      "observed_under_limit": 0,
+      "below_with_margin": 0,
+      "min_chord_m": 244.71457014946216,
+      "nominal_difference_m": 0.05030844211944441,
+      "passed": true
+    },
+    {
+      "dv": 0.08,
+      "fuel_g": 18.53995104313498,
+      "observed_under_limit": 0,
+      "below_with_margin": 0,
+      "min_chord_m": 741.7144211519327,
+      "nominal_difference_m": 0.09329111653028122,
+      "passed": true
+    },
+    {
+      "dv": -0.08,
+      "fuel_g": 18.53995104313498,
+      "observed_under_limit": 0,
+      "below_with_margin": 0,
+      "min_chord_m": 791.9388965205671,
+      "nominal_difference_m": 0.04563106372506809,
+      "passed": true
+    },
+    {
+      "dv": 0.16,
+      "fuel_g": 37.0792146267006,
+      "observed_under_limit": 0,
+      "below_with_margin": 0,
+      "min_chord_m": 1880.1654761234524,
+      "nominal_difference_m": 0.011784326707129367,
+      "passed": true
+    },
+    {
+      "dv": -0.16,
+      "fuel_g": 37.0792146267006,
+      "observed_under_limit": 0,
+      "below_with_margin": 0,
+      "min_chord_m": 1887.605832168135,
+      "nominal_difference_m": 0.054362266376301704,
+      "passed": true
+    }
+  ],
+  "selected": {
+    "dv": -0.04,
+    "fuel_g": 9.270061455606882,
+    "observed_under_limit": 0,
+    "below_with_margin": 0,
+    "min_chord_m": 244.71457014946216,
+    "nominal_difference_m": 0.05030844211944441,
+    "passed": true
+  }
+}

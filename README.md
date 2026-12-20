@@ -1,7 +1,13 @@
 # Project SATURN • Yörüngede yakın geçiş uyarıları
 20 Aralık 2026 | Araştırma prototipi | Uçuş ve manevra kararlarında kullanılamaz
 
-## Temel sonuç
+## Manevra simülasyonu
+
+[Deneyin kapsamı ve sonuçları](PROGRESS.md) · [Yörünge modeli](planner.py) · [Belirsizlik deneyi](dispersion.py)
+
+Bağımlılıklar kurulduktan sonra `sh simulate.sh` ile sentetik deneyi yeniden üretin. Ham ESA dosyaları gerekmez. `python -m unittest -v` ile testleri çalıştırın. Bu deney aşağıdaki tarihsel ESA analizinden ayrıdır.
+
+## ESA kayıtlarında temel sonuç
 
 Bir yakın geçişin son risk tahmini, daha önceki bir uyarıyı gizleyebilir. ESA kayıtlarında son 72 saatte en az bir mesajı bulunan 10.639 olayın 645'inde bildirilen olasılık en az milyonda bire ulaştı. SQLite kaydı her iki oynatmada da 645 benzersiz olay sakladı. Bu sayı fiziksel çarpışma sayısı veya tahmin doğruluğu değildir.
 

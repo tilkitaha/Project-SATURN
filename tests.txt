@@ -1,10 +1,18 @@
+test_artifacts (test_dispersion.EnsembleTests.test_artifacts) ... ok
+test_invalid_steps (test_dispersion.EnsembleTests.test_invalid_steps) ... ok
+test_exact (test_latch.Tests.test_exact) ... ok
+test_between_samples (test_planner.PlannerTests.test_between_samples) ... ok
+test_drag (test_planner.PlannerTests.test_drag) ... ok
+test_fuel (test_planner.PlannerTests.test_fuel) ... ok
+test_kepler (test_planner.PlannerTests.test_kepler) ... ok
+test_refine (test_planner.PlannerTests.test_refine) ... ok
+test_secondary (test_planner.PlannerTests.test_secondary) ... ok
 test_audit (test_saturn.Checks.test_audit) ... ok
 test_boundary (test_saturn.Checks.test_boundary) ... ok
 test_queue (test_saturn.Checks.test_queue) ... ok
 test_radius (test_saturn.Checks.test_radius) ... ok
-test_exact (test_latch.Tests.test_exact) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.319s
+Ran 13 tests in 1.247s
 
 OK
