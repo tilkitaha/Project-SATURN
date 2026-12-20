@@ -1,0 +1,5 @@
+event_id,mission,lead_days,latest,peak,scaled,final,high,base,fold,trees,latest1,peak1,scaled1,trees1,latest2,peak2,scaled2,trees2,latest5,peak5,scaled5,trees5,valid,k3,k6,k9,max_later,later
+1567,5,3.2755396643518524,-16.78357016912375,-5.891434976267165,-6.2409368118395125,-8.78277934435548,False,False,1.0,0.0,False,False,False,False,False,False,False,False,False,False,False,False,1,1,1,0,-4.457050151185821,True
+6006,5,3.3238152430555563,-30.0,-6.080451241031152,-7.31140222491883,-30.0,False,False,1.0,0.0,False,False,False,False,False,False,False,False,False,False,False,False,1,1,1,1,-5.474566446571179,True
+8524,7,3.019682766203704,-30.0,-6.0617305165370885,-6.844360366240224,-30.0,False,False,4.0,0.0005,False,False,False,False,False,False,False,False,False,False,False,False,1,1,1,1,-4.43486084803021,True
+8597,9,4.970310277777778,-30.0,-30.0,-6.149905405613298,-30.0,False,False,1.0,0.0004166666666666,False,False,False,False,False,False,False,False,False,False,False,False,1,1,1,1,-4.65816994307949,True

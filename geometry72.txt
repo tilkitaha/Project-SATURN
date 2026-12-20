@@ -1,0 +1,8 @@
+conditional union bound at k=6 1.497675389759095e-07
+                base       high    
+                size  sum  size sum
+valid k3 k6 k9                     
+1     0  0  0   4395  439  4395  56
+      1  0  0   1411    2  1411   0
+         1  0    723    0   723   0
+            1   1212    0  1212   0

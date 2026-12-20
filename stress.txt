@@ -1,0 +1,11 @@
+blind valid 2167 separated 788 early threshold overlap 0
+hours 48
+k3 separated 4633 above early threshold 3 above final threshold 0
+k6 separated 3242 above early threshold 0 above final threshold 0
+k9 separated 2346 above early threshold 0 above final threshold 0
+missions 19
+hours 72
+k3 separated 3346 above early threshold 2 above final threshold 0
+k6 separated 1935 above early threshold 0 above final threshold 0
+k9 separated 1212 above early threshold 0 above final threshold 0
+missions 19

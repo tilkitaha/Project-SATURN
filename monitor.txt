@@ -1,0 +1,10 @@
+events messages 10639 74006
+step, crossings, polled hits, misses, median delay among hits 1 645 645 0 0.4881275000000045
+step, crossings, polled hits, misses, median delay among hits 3 645 642 3 1.6170004166666754
+step, crossings, polled hits, misses, median delay among hits 6 645 637 8 3.516894166666674
+     event_id  first_hours  poll_hours  delay_hours
+97       1567    63.725271        60.0     3.725271
+283      6006    64.993528        60.0     4.993528
+399      8524    48.963964        48.0     0.963964
+407      8597    52.984560        48.0     4.984560
+step, crossings, polled hits, misses, median delay among hits 12 645 575 70 6.737135277777796

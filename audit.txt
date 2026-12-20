@@ -1,0 +1,18 @@
+48 8287 299
+k3 4633 3 0
+k6 3242 0 0
+k9 2346 0 0
+one-sided 95% independent zero-count upper bounds, conditional on separated and high respectively 0.0009236115404208724 0.043727554781889444
+Empty DataFrame
+Columns: [event_id, latest, max_later, final]
+Index: []
+72 7741 442
+k3 3346 8 0
+k6 1935 4 0
+k9 1212 3 0
+one-sided 95% independent zero-count upper bounds, conditional on separated and high respectively 0.0015469842379061444 0.05208952720877942
+      event_id    latest  max_later      final
+950       1567 -16.78357  -4.457050  -8.782779
+3550      6006 -30.00000  -5.474566 -30.000000
+5057      8524 -30.00000  -4.434861 -30.000000
+5098      8597 -30.00000  -4.658170 -30.000000

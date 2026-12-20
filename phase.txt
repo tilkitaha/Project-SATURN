@@ -1,0 +1,11 @@
+       min  median  max
+hours                  
+1        0     0.0    0
+3        0     1.0    3
+6        1     4.0    9
+12      30    49.0   70
+     hours  offset_minutes  missed  after_last_poll  other
+0        1               0       0                0      0
+12       3               0       3                3      0
+48       6               0       8                6      2
+120     12               0      70               14     56
