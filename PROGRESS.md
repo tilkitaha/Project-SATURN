@@ -31,3 +31,25 @@ Yalnızca atmosfer yoğunluğu değiştirilince üç senaryodan geçen en ucuz s
 1. Bağımsız, zaman etiketli açık bir yörünge serisini kaynak, zaman ölçeği ve koordinat dönüşümleriyle sabitle. Gelecek ölçümlerini başlangıç koşullarından ayır. Tahmin hatalarını farklı süreler için raporla.
 2. Sabit sentetik örneğe ek olarak farklı eğimler, yaklaşma geometrileri, manevra zamanları, katalog eksikleri ve hiçbir adayın geçmediği örnekler ekle. Daha sık zaman adımlarıyla karşılaştır.
 3. Karar ölçütünü önceden kaydet. Konum ve hız kovaryanslarını, taşıt sınırlarını, geri dönüş maliyetini ve uzun vadeli ikincil yakınlaşmaları ayrı test verisiyle sına. Bu doğrulamalar tamamlanmadı.
+
+
+## Manevra deneyi 02 — 21 Aralık 2026
+
+[Senaryo kodu](scenario_validation.py) · [Ham çıktı](scenario_validation.json) · [Testler](test_scenario_validation.py)
+
+Dört sabit sentetik senaryo ve yedi başlangıç teğetsel hız değişimi adayı (toplam 28 çift cisim taraması) eklendi. Seçim, yalnızca nominal yoğunlukta ve seçilmiş aday listesinde 150 m koşulunu sağlayan en düşük ideal yakıt tüketimidir. Vaka parametreleri kodda sabittir; önceden kayıtlı bağımsız veri değildir.
+
+| Senaryo | Eğim | Seçilen Δv (m/s) | Sadece ilk cisim kontrolüyle seçilen Δv (m/s) |
+|---|---:|---:|---:|
+| Eğik | 51,6° | +0,04 | +0,04 |
+| Kutupsal | 87° | −0,02 | +0,02 |
+| Retrograd | 120° | +0,08 | +0,08 |
+| Çok geç uyarı | 35° | Uygun aday yok | Uygun aday yok |
+
+Kutupsal örnekte ikinci cisim çıkarıldığında seçilen seçenek ikinci cismi sentetik modelde yaklaşık 7 mm mesafeyle geçer. Bu yakınlaşma özellikle oluşturulmuştur. Çok geç uyarı örneğinde (yapay ilk geçiş 5,37 s sonra) planlayıcı sonuç üretemediğini null ile bildirir; tüm mümkün manevraların başarısız olduğu anlamına gelmez.
+
+Aynı kuvvet denklemleri için ayrı sabit adımlı RK4 ve değişken adımlı DOP853 karşılaştırıldı. 56 cisim-aday çifti boyunca yarım saniye RK4 kiriş tahmini ile DOP853 örneklenmiş minimum mesafesi arasındaki en büyük fark 0,01998 m; 1 s ve 0,5 s RK4 kiriş tahminleri arasındaki en büyük fark 0,000205 m'den az. Koşullu yarım saniyelik kiriş hata payı 0,9375 m'dir. Bu farklar gerçek yörünge tahmin hatası değildir: iki integratör aynı basit kuvvet modelini kullanır, sentetik başlangıç durumları DOP853 ile inşa edilmiştir.
+
+Tekrar: `python scenario_validation.py > scenario_validation.json` ve `python -m unittest -v test_planner test_scenario_validation`. 8/8 test başarılı (6 mevcut, 2 yeni). Yeni testler kaydedilmiş sonuçların seçim kurallarını ve karşı örneklerini, ayrıca RK4 şekli ve geçersiz adımı kontrol eder.
+
+Sonraki öncelik değişmedi: bağımsız, zaman etiketli gerçek yörünge verisiyle geçmişten geleceğe tahmin hatasının ölçülmesi; ardından farklı geometrilerde belirsizlik ve daha uzun vadeli yakınlaşmalar. Uçuş için kullanılamaz.
