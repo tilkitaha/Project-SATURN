@@ -53,3 +53,19 @@ Aynı kuvvet denklemleri için ayrı sabit adımlı RK4 ve değişken adımlı D
 Tekrar: `python scenario_validation.py > scenario_validation.json` ve `python -m unittest -v test_planner test_scenario_validation`. 8/8 test başarılı (6 mevcut, 2 yeni). Yeni testler kaydedilmiş sonuçların seçim kurallarını ve karşı örneklerini, ayrıca RK4 şekli ve geçersiz adımı kontrol eder.
 
 Sonraki öncelik değişmedi: bağımsız, zaman etiketli gerçek yörünge verisiyle geçmişten geleceğe tahmin hatasının ölçülmesi; ardından farklı geometrilerde belirsizlik ve daha uzun vadeli yakınlaşmalar. Uçuş için kullanılamaz.
+
+## 22 Aralık 2026 • ISS efemerisiyle ileri tahmin
+
+[Arşivdeki NASA/JSC/FOD/TOPO OEM](https://gist.github.com/djflux/5061eae243d62c9fadefe610db729ad8) 27 Nisan 2022 15:05:27 UTC'de üretildi. [12 satırlık kesit](iss_oem.txt) ve testte SHA-256 sabitlendi. Aynı gün 16:00, 18:20 ve 20:40 UTC başlangıçlı üç ayrık pencerede yalnızca ilk durum ilerletildi. Diğer dokuz nokta yalnızca karşılaştırmada kullanıldı. Dünya merkezli EME2000 eksenleri doğrudan kullanıldı, km ve km/s değerleri 1000 ile çarpıldı. UTC farkları saniye cinsinden alındı. J2 ve atmosfer dönüş ekseni sabit EME2000 z kabul edildi. Presesyon, nütasyon ve kutup hareketi uygulanmadı.
+
+`planner.orbit` artık Cd A/m parametresi alıyor. Eski varsayılan korundu. ISS için OEM başlığından 3 × 1980,39 / 459692 m²/kg kullanıldı. Mevcut üstel atmosferin yoğunluk çarpanları 0,5, 1 ve 2. Sonuçlara göre ayar yapılmadı.
+
+| Ufuk | Nominal üç boyutlu konum farkı, medyan (m) | En büyük fark (m) | 0,5× ve 2× tahminleri arası medyan mesafe (m) |
+|---|---:|---:|---:|
+| 20 dk | 18,49 | 58,65 | 0,91 |
+| 60 dk | 232,63 | 233,62 | 22,70 |
+| 120 dk | 384,05 | 534,16 | 118,32 |
+
+İki saatte yalnız merkezî çekimle medyan fark 53,41 km, J2 eklenince 324,27 m. Nominal sürüklenme ilk pencerede farkı 286,49 m'den 233,65 m'ye indirdi. Sonraki ikisinde 455,71 → 534,16 m ve 324,27 → 384,05 m oldu. Yoğunluk duyarlılığı güven aralığı değildir. Tek araç ve tek güne ait harici efemeris de bir tahmindir. Bağımsız ölçüm hatası veya yakın geçiş riski buradan çıkarılamaz.
+
+Tekrar için `python iss_validation.py` çıktısını [kayıtla](iss_validation.json) karşılaştır. `python -m unittest discover` ile 19/19 geçti (4 yeni test, Python 3.12, NumPy 2.3.5, SciPy 1.17.0). Sonraki adım bağımsız hassas yörünge ölçümleriyle farklı günlerde eksen bazlı hataları sınamak ve bu sapmaları ikincil cisim taramasına taşımak. Kaçış, yakıt seçimi ve katalog taraması hâlâ sentetik deneylerle sınırlı. Dört bağımsız doğrulama açık. Uçuş için kullanılamaz.

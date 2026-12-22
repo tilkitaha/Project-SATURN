@@ -26,10 +26,10 @@ def rhs(t, state, density=1., j2=J2, area_cd_mass=.02):
             a*y*(1+b*(1-q))+drag*V,a*z*(1+b*(3-q))+drag*w)
 
 
-def orbit(state, duration=END, density=1., j2=J2, step=120.):
-    if not np.isfinite(state).all() or duration==0 or density<0:
+def orbit(state, duration=END, density=1., j2=J2, step=120., area_cd_mass=.02):
+    if not np.isfinite(state).all() or duration==0 or density<0 or not np.isfinite(area_cd_mass) or area_cd_mass<0:
         raise ValueError('invalid simulation input')
-    sol=solve_ivp(rhs,(0.,duration),state,args=(density,j2),method='DOP853',
+    sol=solve_ivp(rhs,(0.,duration),state,args=(density,j2,area_cd_mass),method='DOP853',
                   max_step=step,rtol=2e-12,atol=1e-8,dense_output=True)
     if not sol.success or np.min(np.linalg.norm(sol.y[:3],axis=0)) < R+200000:
         raise ValueError('integration failed or below model altitude')
