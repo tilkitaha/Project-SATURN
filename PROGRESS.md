@@ -69,3 +69,22 @@ Sonraki öncelik değişmedi: bağımsız, zaman etiketli gerçek yörünge veri
 İki saatte yalnız merkezî çekimle medyan fark 53,41 km, J2 eklenince 324,27 m. Nominal sürüklenme ilk pencerede farkı 286,49 m'den 233,65 m'ye indirdi. Sonraki ikisinde 455,71 → 534,16 m ve 324,27 → 384,05 m oldu. Yoğunluk duyarlılığı güven aralığı değildir. Tek araç ve tek güne ait harici efemeris de bir tahmindir. Bağımsız ölçüm hatası veya yakın geçiş riski buradan çıkarılamaz.
 
 Tekrar için `python iss_validation.py` çıktısını [kayıtla](iss_validation.json) karşılaştır. `python -m unittest discover` ile 19/19 geçti (4 yeni test, Python 3.12, NumPy 2.3.5, SciPy 1.17.0). Sonraki adım bağımsız hassas yörünge ölçümleriyle farklı günlerde eksen bazlı hataları sınamak ve bu sapmaları ikincil cisim taramasına taşımak. Kaçış, yakıt seçimi ve katalog taraması hâlâ sentetik deneylerle sınırlı. Dört bağımsız doğrulama açık. Uçuş için kullanılamaz.
+
+## 23 Aralık 2026 • İkinci cisim taramasında karşı örnek
+
+[Aynı NASA/JSC OEM arşivinden](https://gist.github.com/djflux/5061eae243d62c9fadefe610db729ad8) 28–30 Nisan 2022 için her gün 17:03 UTC başlangıçlı dört durum alındı ([kesit](iss_later.txt), SHA-256 testte). Önceki birimler, eksenler ve sabit sürüklenme parametreleri korundu. Referans eksi tahmin vektörü tahminin radyal, teğetsel ve yörünge düzlemine dik eksenlerine (RTN) yansıtıldı. Bu üç günde nominal mutlak bileşenlerin medyanları metre olarak:
+
+| Dakika | R | T | N |
+|---|---:|---:|---:|
+| 20 | 47,78 | 17,30 | 17,96 |
+| 60 | 33,80 | 50,97 | 68,73 |
+| 120 | 70,44 | 334,17 | 118,40 |
+
+Sentetik ikinci cismin 7200. saniyedeki konumuna kendi RTN eksenlerinde iki saatlik sapma eklendi. O andaki hız sabit tutularak başlangıca geri, sonra üç saat ileri gidildi. Birinci cisim değiştirilmedi. 11 aday arasından 150 m koşullu alt sınırını geçen en düşük ideal yakıt seçildi. Eşitlikte liste sırası geçerli. 27 Nisan'ın üç penceresi × üç yoğunluk çarpanı (0,5 / 1 / 2) yalnızca sapmaların üretiminde kullanıldı. Sentetik taramada yoğunluk nominal. Sonraki günlerde seçim tekrarlanmadı.
+
+- İlk geometride nominal ve dokuz ek senaryolu seçim −0,02 m/s (4,635 g). Sonraki üç sapmada ikinci cisme en küçük örneklenmiş mesafe 595,91 m.
+- İlk sonuç incelendikten sonra ikinci cismin kesişimi +0,02 yerine +0,03 m/s yolunda kuruldu. İki seçim de +0,02 m/s (4,635 g). Nominal 229,34 m ve tasarım sapmalarında en az 223,50 m görüldü. 28 Nisan sapmasıyla 146,28 m, sonraki günlerde 569,68 ve 472,29 m görüldü. 30 s azami integrasyon adımı ve 8537,87 ± 1 s içinde ayrı yerel minimizasyon 146,2765 m verdi. Aynı dinamikler kullanıldı.
+
+Tekrar: `python rtn_screen.py` ve `python -m unittest discover` (23/23 geçti). [Kayıtta](rtn_screen.json) cases sırası ilk ve değiştirilmiş geometri, selected_dv sırası nominal ve genişletilmiş seçim. checks sırası birinci cisim, nominal ikinci cisim, sonra değiştirilmiş ikinci cisimler (tasarımda önce yoğunluk sonra pencere, sonraki günlerde tarih sırası). Her üçlü koşullu alt mesafe, örneklenmiş mesafe ve saniyedir.
+
+Bu keşif deneyi kör doğrulama değildir. Tek efemerisin farklı günleri bağımsız ölçüm sağlamaz. Başka cisme sapma taşıma yalnızca stres testidir, olasılık veya uçuş güvenliği göstermez. Dört hedef açık. Sırada ayrı hassas yörünge ürününde konum ve hız sapmalarını birlikte ölçmek ve iki geometriyi değiştirmeden yeni tarihlerde sınamak var.

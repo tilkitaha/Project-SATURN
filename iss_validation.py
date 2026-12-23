@@ -15,14 +15,15 @@ MODELS = {"central": (0., 0.), "j2": (J2, 0.), "half": (J2, .5),
           "nominal": (J2, 1.), "double": (J2, 2.)}
 
 
-def windows(text):
-    """Fixed UTC day with no leap second. Earth-centred EME2000 km -> SI."""
+def windows(text, *, later=False):
+    """Fixed UTC dates with no leap second. Earth-centred EME2000 km -> SI."""
     rows = [line.split() for line in text.splitlines()]
     if len(rows) != 12 or any(len(row) != 7 for row in rows):
         raise ValueError("expected three complete four-state arcs")
     origin = datetime(2022, 4, 27, 16)
     times = [(datetime.fromisoformat(r[0]) - origin).total_seconds() for r in rows]
-    expected = np.arange(3)[:, None] * 8400 + np.r_[0, HORIZONS]
+    starts = (np.arange(1, 4) * 86400 + 3780 if later else np.arange(3) * 8400)
+    expected = starts[:, None] + np.r_[0, HORIZONS]
     if not np.array_equal(times, expected.ravel()):
         raise ValueError("unexpected UTC epochs")
     states = np.array([r[1:] for r in rows], dtype=float) * 1000
