@@ -30,9 +30,13 @@ def offsets(arcs, density):
 
 
 def shifted(state, delta, step):
-    """Map one position discrepancy at +2h to a consistent synthetic trajectory."""
+    """Map position or paired inertial position/velocity discrepancies at +2h to a consistent synthetic trajectory."""
     anchor = orbit(state, EPOCH, step=step)(EPOCH)
-    anchor[:3] += frame(anchor).T @ delta
+    delta = np.asarray(delta, dtype=float)
+    if delta.shape not in ((3,), (6,)) or not np.isfinite(delta).all():
+        raise ValueError("expected finite RTN position or state discrepancy")
+    basis = frame(anchor)
+    anchor[:delta.size] += (delta.reshape(-1, 3) @ basis).ravel()
     initial = orbit(anchor, -EPOCH, step=step)(-EPOCH)
     return orbit(initial, step=step)
 

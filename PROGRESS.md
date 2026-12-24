@@ -88,3 +88,22 @@ Sentetik ikinci cismin 7200. saniyedeki konumuna kendi RTN eksenlerinde iki saat
 Tekrar: `python rtn_screen.py` ve `python -m unittest discover` (23/23 geçti). [Kayıtta](rtn_screen.json) cases sırası ilk ve değiştirilmiş geometri, selected_dv sırası nominal ve genişletilmiş seçim. checks sırası birinci cisim, nominal ikinci cisim, sonra değiştirilmiş ikinci cisimler (tasarımda önce yoğunluk sonra pencere, sonraki günlerde tarih sırası). Her üçlü koşullu alt mesafe, örneklenmiş mesafe ve saniyedir.
 
 Bu keşif deneyi kör doğrulama değildir. Tek efemerisin farklı günleri bağımsız ölçüm sağlamaz. Başka cisme sapma taşıma yalnızca stres testidir, olasılık veya uçuş güvenliği göstermez. Dört hedef açık. Sırada ayrı hassas yörünge ürününde konum ve hız sapmalarını birlikte ölçmek ve iki geometriyi değiştirmeden yeni tarihlerde sınamak var.
+
+## 24 Aralık 2026 • Sentinel-1A hassas yörüngesi ve hız sapması
+
+ISS ürününden bağımsız [Copernicus Sentinel-1A AUX_POEORB dosyasından](https://github.com/isce-framework/s1-reader/blob/5a78c32608b493df32ae9c336d85af88b092aab5/tests/data/orbits/S1A_OPER_AUX_POEORB_OPOD_20210318T120818_V20200510T225942_20200512T005942.EOF) 24 NOMINAL durum alındı. Kaynak Git blobu f41b2f6fd359deb299bb83a8ce6ff4165ab5cd8b. Değiştirilmiş Copernicus Sentinel verileri (2020). [Kesit](s1a.txt) UTC, Dünya'ya sabit XYZ (m) ve hız (m/s) içerir. 11 Mayıs 2020 saat 00:00:02, 06:00:02, 12:00:02 ve 18:00:02 UTC'den iki saat ileri gidildi. Her başlangıç ve bitişin ±10 s komşuları sadece hız kontrolünde kullanıldı. Sabit kutup ve açısal hızla r ve v + ω×r aynı açıyla döndürüldü. Eksenler ilk başlangıçta çakışıyor. Merkezî farkla hız kontrolünde en büyük fark 0,142 m/s altında. Tam Dünya yönelimi dönüşümü yapılmadı.
+
+| Yoğunluk çarpanı | Medyan konum farkı (m) | Medyan hız farkı (m/s) |
+|---|---:|---:|
+| 0 | 356,48 | 0,51120 |
+| 0,5 | 356,43 | 0,51116 |
+| 1 | 356,37 | 0,51113 |
+| 2 | 356,26 | 0,51106 |
+
+Nominal en büyük farklar 835,94 m ve 0,760 m/s. Cd A/m = 0,02 m²/kg varsayıldı. Bu dört pencere atmosfer kalibrasyonu için yetersiz. Referans bir hassas yörünge ürünüdür ve ham gözlem değildir.
+
+Önceki iki geometri ve seçim sabit kaldı. İki saatlik referans eksi tahmin konum ve eylemsiz hız farkları aynı tahmin RTN bazına yansıtıldı. İkinci cismin o andaki bazında yalnız konum veya aynı pencerenin iki farkı birlikte uygulandı. Hız bileşenleri dönen koordinatların türevi değildir. Üç saatlik taramada ilk cisim, nominal ikinci cisim ve dört ayrı ikinci cisim varyantı kontrol edildi.
+
+11 adayın tekrar taramasında 150 m koşullu alt sınırını geçen en düşük ideal yakıt iki geometride de 4,635 g (sırasıyla −0,02 ve +0,02 m/s). Bu yalnızca sonlu listedeki seçimdir. İkinci geometride seçilmeyen +0,04 m/s adayının yalnız konumla en düşük alt sınırı 229,2 m iken hız eklenince ilk pencerede eşik ihlali görüldü. 30 s azami adım ve 0,001 m arama toleransıyla örneklenmiş en yakın mesafe 55,858 m oldu. Önceki ISS karşı örneği geçerliliğini koruyor.
+
+Tekrar için `python sentinel_check.py` çıktısını [kayıtla](sentinel_check.json) karşılaştır. checks üçlüleri önceki kayıtla aynı düzende. `python -m unittest discover` ile 28/28 geçti (5 yeni). Tek günlük başka araçtan sentetik cisme taşınan farklar olasılık modeli değildir. Gerçek kaçış, yakıt tüketimi ve katalog taraması bağımsız doğrulanmadı. Uçuş için kullanılamaz. Sonraki adım, bağımsız bir analitik iki cisim örneğinde manevra ve yakıt seçimini sınamak, ardından başka günlerden hassas verilerle taramayı tekrarlamak.
