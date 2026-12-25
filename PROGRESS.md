@@ -107,3 +107,21 @@ Nominal en büyük farklar 835,94 m ve 0,760 m/s. Cd A/m = 0,02 m²/kg varsayıl
 11 adayın tekrar taramasında 150 m koşullu alt sınırını geçen en düşük ideal yakıt iki geometride de 4,635 g (sırasıyla −0,02 ve +0,02 m/s). Bu yalnızca sonlu listedeki seçimdir. İkinci geometride seçilmeyen +0,04 m/s adayının yalnız konumla en düşük alt sınırı 229,2 m iken hız eklenince ilk pencerede eşik ihlali görüldü. 30 s azami adım ve 0,001 m arama toleransıyla örneklenmiş en yakın mesafe 55,858 m oldu. Önceki ISS karşı örneği geçerliliğini koruyor.
 
 Tekrar için `python sentinel_check.py` çıktısını [kayıtla](sentinel_check.json) karşılaştır. checks üçlüleri önceki kayıtla aynı düzende. `python -m unittest discover` ile 28/28 geçti (5 yeni). Tek günlük başka araçtan sentetik cisme taşınan farklar olasılık modeli değildir. Gerçek kaçış, yakıt tüketimi ve katalog taraması bağımsız doğrulanmadı. Uçuş için kullanılamaz. Sonraki adım, bağımsız bir analitik iki cisim örneğinde manevra ve yakıt seçimini sınamak, ardından başka günlerden hassas verilerle taramayı tekrarlamak.
+
+## 25 Aralık 2026 • İki cisim modelinde bağımsız hesap
+
+`planner.evaluate` için süre ve J2 artık ayarlanabiliyor. Varsayılanlar korundu. `execution_sweep` yalnızca örneklenen tüm uygulama çarpanlarında her cisim için alt mesafe sınırını geçen adayları uygun sayıyor. Maliyet nominal ideal yakıt.
+
+[Deney](kepler_check.py) 2600 saniye, başlangıç yarıçapı 6778137 m, iki eğimli dairesel hedef, tek teğetsel hız değişimi. Analitik karşılaştırma için J2 ve sürüklenme kapatıldı. DOP853 ve kiriş taramasından ayrı olarak işaretli dışmerkezlik ile Kepler denklemi çözüldü. Bağıl konum ve hızın iç çarpımının negatiften pozitife geçişleri 5 s aralıklarla aranıp Brent yöntemiyle inceltildi. Uç noktalar da kontrol edildi. Dört adayda 0,5 s taraması aynı minimumları verdi. Bu yöntem genel durumda tüm kökleri bulmayı garanti etmez.
+
+| Adaylar ve koşul | Seçilen Δv (m/s) | İdeal yakıt (g) |
+|---|---:|---:|
+| İlk 11, nominal | −0,040 | 9,2701 |
+| 85, nominal | −0,033 | 7,6478 |
+| 85, %98 / %100 / %102 birlikte | −0,034 | 7,8796 |
+
+İlk listeye ±0,039 m/s aralığında 0,001 m/s adımlı değerler eklendi. 170 nominal aday-cisim çiftinde en büyük minimum mesafe farkı 0,00985 m, zaman farkı 0,351 ms altında. 255 aday-çarpan kararında uyuşmazlık yok. Ayrı seçim hesabı uygun adaylar arasında en küçük mutlak Δv değerini aldı. Aynı ideal roket denkleminin Decimal hesabıyla yakıt farkı 3 × 10⁻¹⁵ g altında. Bu sayısal tutarlılık gerçek tüketim doğrulaması değildir.
+
++0,040 m/s ilk cisimden 181,89 m ile geçerken ikinci cisme 135,40 m yaklaştı. −0,033 m/s %2 eksik uygulanınca ilk cisme uzaklık 147,06 m oldu. −0,034 m/s aynı koşulda 151,52 m verdi. Üç noktada geçen bu seçimin nominal yakıtı ilk listeye göre yaklaşık %15 düşük. Bu fark yalnız bu sentetik deney ve sonlu adaylar için geçerli.
+
+Tekrar için `python kepler_check.py` çıktısını [kayıtla](kepler_check.json) karşılaştır. `python -m unittest discover` ile 32/32 geçti. Aynı fizik varsayımları paylaşılıyor. Sürekli hata aralığı, gerçek manevra ve katalog kapsamı doğrulanmadı. Dört hedefin bağımsız doğrulaması açık. Sonraki adım sabit seçimleri farklı günlere ait hassas konum ve hız sapmalarıyla, J2 ve sürüklenmeyi içeren önceki geometrilerde sınamak. Uçuş için kullanılamaz.

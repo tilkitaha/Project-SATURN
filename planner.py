@@ -97,14 +97,17 @@ def fixture():
     return y,{'primary':primary,'secondary':secondary}
 
 
-def evaluate(y,objects,density=1.,grid=GRID,step=120.,spacing=60.,tol=.1):
+def evaluate(y,objects,density=1.,grid=GRID,step=120.,spacing=60.,tol=.1,*,duration=END,j2=J2):
     if not objects or not all(np.isfinite(grid)):
         raise ValueError('missing objects or invalid candidates')
-    tracks={name:orbit(z,density=density,step=step) for name,z in objects.items()}
+    if not np.isfinite([duration,j2,density]).all() or duration<=0:
+        raise ValueError('invalid model or time horizon')
+    model=dict(duration=duration,density=density,step=step,j2=j2)
+    tracks={name:orbit(z,**model) for name,z in objects.items()}
     rows=[]
     for dv in grid:
-        path=orbit(burn(y,dv),density=density,step=step)
-        checks={name:closest(path,tr,step=spacing,tol=tol) for name,tr in tracks.items()}
+        path=orbit(burn(y,dv),**model)
+        checks={name:closest(path,tr,end=duration,step=spacing,tol=tol) for name,tr in tracks.items()}
         rows.append(dict(dv=dv,fuel_g=1000*fuel(dv),checks=checks,
                          passed=all(v[0]>=LIMIT for v in checks.values())))
     return rows
@@ -122,6 +125,18 @@ def experiment():
     result=dict(initial=y.tolist(),objects={k:v.tolist() for k,v in obj.items()},
                 density_factors=[.5,1.,2.],runs=scenarios,robust=robust,selected=choose(robust))
     return result
+
+
+def execution_sweep(y, objects, grid=GRID, scales=(.98, 1., 1.02), **options):
+    """Rank nominal fuel costs subject to every sampled execution factor."""
+    grid, scales = tuple(grid), tuple(scales)
+    if not grid or not scales or not np.isfinite(scales).all() or min(scales) <= 0:
+        raise ValueError("empty grid or invalid execution factors")
+    trials = [evaluate(y, objects, grid=[dv*s for dv in grid], **options) for s in scales]
+    return [dict(dv=dv, fuel_g=1000*fuel(dv),
+                 passed=all(row["passed"] for row in group),
+                 lower_m=[min(v[0] for v in row["checks"].values()) for row in group])
+            for dv, group in zip(grid, zip(*trials))]
 
 
 if __name__=='__main__':
