@@ -125,3 +125,22 @@ Tekrar için `python sentinel_check.py` çıktısını [kayıtla](sentinel_check
 +0,040 m/s ilk cisimden 181,89 m ile geçerken ikinci cisme 135,40 m yaklaştı. −0,033 m/s %2 eksik uygulanınca ilk cisme uzaklık 147,06 m oldu. −0,034 m/s aynı koşulda 151,52 m verdi. Üç noktada geçen bu seçimin nominal yakıtı ilk listeye göre yaklaşık %15 düşük. Bu fark yalnız bu sentetik deney ve sonlu adaylar için geçerli.
 
 Tekrar için `python kepler_check.py` çıktısını [kayıtla](kepler_check.json) karşılaştır. `python -m unittest discover` ile 32/32 geçti. Aynı fizik varsayımları paylaşılıyor. Sürekli hata aralığı, gerçek manevra ve katalog kapsamı doğrulanmadı. Dört hedefin bağımsız doğrulaması açık. Sonraki adım sabit seçimleri farklı günlere ait hassas konum ve hız sapmalarıyla, J2 ve sürüklenmeyi içeren önceki geometrilerde sınamak. Uçuş için kullanılamaz.
+
+## 26 Aralık 2026 • Sabit manevraların farklı tarihlerde sınanması
+
+Kaynaklar [POEORB](https://github.com/isce-framework/s1-reader/blob/5a78c32608b493df32ae9c336d85af88b092aab5/tests/data/orbits/S1A_OPER_AUX_POEORB_OPOD_20210318T120818_V20200510T225942_20200512T005942.EOF) · [RESORB 1](https://github.com/isce-framework/s1-reader/blob/5a78c32608b493df32ae9c336d85af88b092aab5/tests/data/orbits/S1A_OPER_AUX_RESORB_OPOD_20230823T162050_V20230823T123139_20230823T154909.EOF) · [RESORB 2](https://github.com/isce-framework/s1-reader/blob/5a78c32608b493df32ae9c336d85af88b092aab5/tests/data/orbits/S1A_OPER_AUX_RESORB_OPOD_20230823T174849_V20230823T141024_20230823T172754.EOF). [Değiştirilmiş Copernicus Sentinel-1A verileri (2020, 2023)](s1a_replay.txt) UTC ve Dünya'ya sabit SI durumlarını içeriyor. 24 NOMINAL satırın özeti testte sabitlendi. Her pencere kendi başlangıcında hizalanan sabit kutuplu dönüşümü kullanır. ±10 s komşuları sadece hız kontrolüne girer. İlk iki aralık 24 Aralık'taki aynı hassas ürünün farklı bölümleri. Son ikisi ayrı restitüsyon ürünleri. Ürün farkları doğrudan doğruluk sıralaması vermez.
+
+| Başlangıç UTC | Ürün | 2 saatlik nominal konum farkı (m) | Hız farkı (m/s) |
+|---|---|---:|---:|
+| 11 Mayıs 2020 02:30:02 | POEORB | 494,17 | 0,550 |
+| 11 Mayıs 2020 22:30:02 | POEORB | 656,80 | 0,548 |
+| 23 Ağustos 2023 12:32:09,035127 | RESORB | 1590,49 | 1,824 |
+| 23 Ağustos 2023 15:10:23,657814 | RESORB | 246,43 | 0,128 |
+
+`rtn_screen` artık aynı yoğunluk çarpanını tüm ileri ve geri yayılımlara uygulayabiliyor. Geometriler nominal başlangıç koşullarında sabit. J2 açık. Her 0,5 / 1 / 2 çarpanında Sentinel referansı ile tahminin eşlenmiş RTN konum ve hız farkı yeniden hesaplanıp ikinci cisme +7200 s anında aktarıldı. Çarpan aynı zamanda sentetik uçuşta kullanıldı. Bu eşleme bir stres varsayımıdır. Her aday %98, %100 ve %102 uygulamada üç saat tarandı.
+
+- Sabit −0,02 ve +0,02 m/s seçimlerinde en düşük koşullu alt sınırlar sırasıyla 269,33 ve 220,07 m. İdeal nominal maliyet her biri için 4,635 g. Kepler deneyinden −0,034 m/s de iki geometride geçti (7,880 g). Yeniden optimizasyon yapılmadı.
+- +0,04 m/s karşılaştırma adayı kaydırılmamış iki cisimde geçti. İlk geometride birinci pencere, ikinci geometride dördüncü pencere dokuzar yoğunluk ve uygulama birleşiminde 150 m eşiğini ihlal etti. 30 s azami adım ve 0,001 m arama toleransı ile ilkinde 47,603 m (2×, %98), ikincisinde 112,133 m (0,5×, %102) bulundu.
+- [Sonuçlarda](joint_replay.json) lower_m satırları uygulama sırası, sütunlar birinci cisim, nominal ikinci cisim ve tablodaki dört alternatif ikinci cisimdir. failed_indices sıfırdan başlar. Tekrar için `python joint_replay.py` çalıştırılır.
+
+`python -m unittest discover` ile 35/35 geçti. Bu örnekler önceki ISS karşı örneğini geçersiz kılmaz. Gerçek katalog bütünlüğü, kaçış ve yakıt ölçümleri doğrulanmadı. Dört hedef birlikte tamamlanmadı. Uçuş için kullanılamaz. Sonraki adım, her iki cismin kendi zaman etiketli yörünge ürünlerinden eşzamanlı geçişleri çıkarıp tarama zaman ve mesafe hatasını doğrudan karşılaştırmak.

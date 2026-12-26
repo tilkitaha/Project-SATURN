@@ -29,29 +29,29 @@ def offsets(arcs, density):
     return np.array(result)
 
 
-def shifted(state, delta, step):
+def shifted(state, delta, step, *, density=1.):
     """Map position or paired inertial position/velocity discrepancies at +2h to a consistent synthetic trajectory."""
-    anchor = orbit(state, EPOCH, step=step)(EPOCH)
+    anchor = orbit(state, EPOCH, step=step, density=density)(EPOCH)
     delta = np.asarray(delta, dtype=float)
     if delta.shape not in ((3,), (6,)) or not np.isfinite(delta).all():
         raise ValueError("expected finite RTN position or state discrepancy")
     basis = frame(anchor)
     anchor[:delta.size] += (delta.reshape(-1, 3) @ basis).ravel()
-    initial = orbit(anchor, -EPOCH, step=step)(-EPOCH)
-    return orbit(initial, step=step)
+    initial = orbit(anchor, -EPOCH, step=step, density=density)(-EPOCH)
+    return orbit(initial, step=step, density=density)
 
 
-def screen(deltas, grid=GRID, step=120., tol=.1, offset=False):
+def screen(deltas, grid=GRID, step=120., tol=.1, offset=False, *, density=1.):
     y, objects = fixture()
     # Offset the crossing by one grid increment to probe a nominal near miss.
     if offset:
         objects["secondary"] = crossing(orbit(burn(y, .03)), 8537.87, 1.1)
-    primary = orbit(objects["primary"], step=step)
-    tracks = [orbit(objects["secondary"], step=step)]
-    tracks.extend(shifted(objects["secondary"], d, step) for d in deltas)
+    primary = orbit(objects["primary"], step=step, density=density)
+    tracks = [orbit(objects["secondary"], step=step, density=density)]
+    tracks.extend(shifted(objects["secondary"], d, step, density=density) for d in deltas)
     rows = []
     for dv in grid:
-        path = orbit(burn(y, dv), step=step)
+        path = orbit(burn(y, dv), step=step, density=density)
         checks = [closest(path, target, tol=tol) for target in [primary, *tracks]]
         rows.append(dict(dv=dv, fuel_g=1000*fuel(dv), checks=checks,
                          passed=all(c[0] >= LIMIT for c in checks)))
