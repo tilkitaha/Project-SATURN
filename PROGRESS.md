@@ -174,3 +174,24 @@ Kaynaklar [POEORB](https://github.com/isce-framework/s1-reader/blob/5a78c32608b4
 Bu, mevcut 15 dakikalık GeoRinex test arşivinden daha sık bir aday kaynak sağlar. Ancak bu çalışmada günlük SP3 dosyasının baytları indirilmedi, hash sabitlenmedi ve G01/G02/G03/G05 kayıtları ayrıştırılmadı. Dolayısıyla yeni yörünge doğruluğu, yakın geçiş sonucu veya test başarısı iddia edilmiyor. Kaynak keşfi tek başına bağımsız doğrulama değildir.
 
 Sonraki adım: tek bir günlük 5 dakikalık final SP3 dosyasını indirip orijinal dosya özeti, zaman sistemi, koordinat çerçevesi ve ürün başlığıyla sabitlemek; dört önceden seçilmiş uydu kaydını eksik/tekrarlı epoch kontrolleriyle çıkarmak; geçmiş veriden tahmin edip gelecekteki epoch'larda konum, RTN ve çift menzil hatasını raporlamak. Farklı analiz merkezi ürünü varsa yalnızca ürünler arası kıyas olarak kullanılacak. Dört hedefin bağımsız doğrulaması hâlâ açık. Uçuş için kullanılamaz.
+
+## 29 Aralık 2026 • Beş dakikalık iki GNSS ürünüyle sabit çiftlerin tekrarı
+
+Tam günlük CNES/CLS dosyası yerine aynı tarihe ait iki dış kaynaklı SP3 arşiv kesiti bulundu: CODE/AIUB MGEX final (dosya adı) ve CNES/CLS/GRGS (başlık; dağıtım sınıfı teyit edilmedi). [Kaynak ve SHA-256 tutanakları](gnss_dense_source.md) ham Git nesne özetleriyle doğrulandı. İki başlık GPS zamanı, IGb14 ve 300 s aralık içeriyor. Başlıklar 289 ve 288 epok bildirirken kesit gövdeleri sırasıyla 73 ve 55 epok içeriyor; tam günlük ürün değil. Özgün veri merkezi baytları ve üretim zamanı teyit edilmedi. Yalnız bu sabit arşiv özetlerine izin veren çıkarıcı [CODE](gnss_code.txt) ve [GRGS](gnss_grgs.txt) kesitlerini oluşturdu. G01/G02 ve G03/G05 çiftleri değiştirilmedi. Ortak 18:00–22:30 GPST desteğinden 28 Nisan 2021 19:00–22:00 sabit değerlendirme aralığı seçildi.
+
+Başlangıç hızları yalnız başlangıç ve geçmiş konumlardan geri polinom türeviyle hesaplandı. Sabit kutup ve dönüş, başlangıçta hizalanmış eksenler; merkezî çekim + J2; MEO'da sürüklenme yok. 36 sonraki 5 dakikalık kayıt tahmine girmedi. RTN referans eksi tahmin olarak hesaplandı. Her çiftin bağıl ECEF konum polinomunda mesafe karesinin yerel türev kökleri ve uçlar aranarak referans minimum oluşturuldu; 9 ve 7 noktalı 5 dk ve 7 noktalı 15 dk aralıklı polinomlar karşılaştırıldı.
+
+| Başlangıç modeli | CODE en büyük konum farkı (m) | GRGS en büyük konum farkı (m) | İki üründe en büyük çift menzil hatası (m) |
+|---|---:|---:|---:|
+| 9 konum, 5 dk (40 dk geçmiş) | 403,94 | 404,44 | 337,74 |
+| 13 konum, 5 dk (60 dk geçmiş) | 377,66 | 393,77 | 326,26 |
+| 5 konum, 15 dk (60 dk geçmiş) | 5021,22 | 5021,26 | 7426,25 |
+| 5 konum, 5 dk (20 dk geçmiş) | 453,64 | 453,33 | 417,33 |
+
+Aynı süreli karşılaştırmada polinom derecesi, aynı dereceli karşılaştırmada geçmiş süre de değişiyor; bu saf örnekleme aralığı deneyi değil. 9 konumlu modelde 120 s yerine 30 s azami adımda en büyük konum farkı değişimi 0,001 m altında. İki dış ürünün 37 ortak epoktaki en büyük konum farkı dört uydu boyunca 0,03444 m; en büyük çift menzil farkı 0,02179 m. Ürünler ortak gözlemlerden yararlanabilir; bu fark gerçek hata veya bağımsız fiziksel ölçüm değildir.
+
+Önemli karşı örnek: iki çift için de 19:00'daki başlangıç epoku minimum (yaklaşık 45.798 ve 49.903 km; yakın geçiş değil). Tüm modeller bu minimumu başlangıç konumunu doğrudan girdikleri için tutturdu; buna rağmen sonraki menzil farkı yüzlerce metre ile 7,4 km arasında. Sıfıra yakın minimum farkı bu veri üzerinde öngörü başarısını göstermez. Geometri değiştirilmedi; anlamlı gelecek iç minimum taraması doğrulanmış sayılamaz.
+
+Tekrar: `python gnss_dense.py` ve [çıktı](gnss_dense.json); `python -m unittest discover -v` 47/47 geçti (5 yeni, 42,107 s; Python ortamında NumPy 2.3.5, SciPy 1.17.0, pandas 2.2.3, scikit-learn 1.8.0). Yeni testler kaynak kesit özetleri, eksik/tekrarlı epoch ve uydu kayıtları, bozuk GPS metadata, gelecek kayıtlarına kör başlangıç, analitik iç ve uç minimumlar ve replay sonuçlarını kapsıyor.
+
+Dört ana hedef ayrı ayrı açık: yörünge tahmini dış ürün karşılaştırmasıyla kısmen sınandı; gerçek kaçış ve gerçek yakıt ölçümü yok; iki çiftin gelecekteki iç minimumu ve katalog kapsamı henüz doğrulanmadı. Sonraki adım: bu iki çift korunarak daha uzun, tam günlük 5 dk ürünlerini edinmek (veya başka bir tarihi sonuçları görmeden sabitlemek), başlangıçtan sonraki iç minimumları test etmek. Eş zamanlı LEO ürünleriyle ayrı sürüklenme belirsizliği, daha geniş manevra zamanları ve dönüş maliyeti ayrıca açık. Uçuş için kullanılamaz.
