@@ -165,3 +165,12 @@ Kaynaklar [POEORB](https://github.com/isce-framework/s1-reader/blob/5a78c32608b4
 - Python ile tekrar için `python differential_drag.py` ve `python -m unittest discover` (42/42). [Yerel kontrol](test_differential_drag.py) aynı kuvvet yasasında yoğunluk yerine Cd A/m değerini ölçekledi. RK45 (en çok 5 s adım) ve 8537,87 ±1 s içinde sınırlı minimizasyon iki kritik mesafeyi 0,02 m içinde yeniden üretti. Bu sayısal kontrol bağımsız fizik doğrulaması sağlamaz.
 
 Çarpanlar gerçek atmosfer ölçümü veya olasılık dağılımı değildir. Sayımlar çarpışma olasılığı vermez. Yakıt optimumu ayrık adaylarla sınırlı. Uçuş için kullanılamaz. Dört hedef açık. Sonraki adım, daha sık ve bağımsız bir yörünge ürününde önceden seçilen G01/G02 ve G03/G05 çiftleri için zaman ve mesafe farklarını ölçmek. Eksik çiftler sonuçlara göre değiştirilmeyecek.
+
+
+## 29 Aralık 2026 • Beş dakikalık bağımsız GNSS ürün kaynağı belirlendi
+
+Önceki adımda önceden seçilmiş G01/G02 ve G03/G05 çiftleri için daha sık örnekli bağımsız ürün aranıyordu. CNES/CLS IGS Analysis Center kataloğu `GRG0OPSFIN_YYYYDDD0000_01D_05M_ORB.SP3` günlük final ürün ailesini GPS/GLONASS/Galileo için 5 dakikalık örnekleme ile belgeliyor. IGS, final birleşik yörüngeleri en tutarlı/yüksek kaliteli ürün sınıfı olarak tanımlıyor. Kaynakların erişim noktaları ve sabit deney protokolü [igs_5min_source.md](igs_5min_source.md) içinde kaydedildi.
+
+Bu, mevcut 15 dakikalık GeoRinex test arşivinden daha sık bir aday kaynak sağlar. Ancak bu çalışmada günlük SP3 dosyasının baytları indirilmedi, hash sabitlenmedi ve G01/G02/G03/G05 kayıtları ayrıştırılmadı. Dolayısıyla yeni yörünge doğruluğu, yakın geçiş sonucu veya test başarısı iddia edilmiyor. Kaynak keşfi tek başına bağımsız doğrulama değildir.
+
+Sonraki adım: tek bir günlük 5 dakikalık final SP3 dosyasını indirip orijinal dosya özeti, zaman sistemi, koordinat çerçevesi ve ürün başlığıyla sabitlemek; dört önceden seçilmiş uydu kaydını eksik/tekrarlı epoch kontrolleriyle çıkarmak; geçmiş veriden tahmin edip gelecekteki epoch'larda konum, RTN ve çift menzil hatasını raporlamak. Farklı analiz merkezi ürünü varsa yalnızca ürünler arası kıyas olarak kullanılacak. Dört hedefin bağımsız doğrulaması hâlâ açık. Uçuş için kullanılamaz.
