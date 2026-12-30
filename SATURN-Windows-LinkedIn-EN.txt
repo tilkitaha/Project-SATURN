@@ -1,0 +1,32 @@
+LINKEDIN POST
+
+I tested whether an orbital forecast still behaves the same when I move the starting time.
+
+In Project SATURN, I fixed two GPS pairs in advance: G01/G02 and G03/G05. Using a pinned 5-minute CODE/AIUB SP3 archive excerpt, I ran the same history-only initialization at 19:00, 20:00 and 21:00 GPST.
+
+Each run used only the previous nine positions, then propagated one hour with central gravity and J2. The largest forward position errors were 32.69 m, 40.66 m and 41.65 m for the three starts.
+
+The useful counterexample was in the range scan. At the 21:00 start, G03/G05 reached its lowest sampled separation one hour later, not at the initial epoch. The one-hour range error was 19.77 m. G01/G02 had a 66.73 m maximum range error in the same start.
+
+The minimum was still about 49.939 million metres away. This is a forecast-behaviour test, not a conjunction or collision claim.
+
+The result changed my validation rule. Matching a minimum at the initial epoch is not evidence that the future search is working. Starting times and interior minima need to be fixed before looking at the ranges.
+
+The pinned archive excerpt is only six hours long, and it is one analysis product. My next test is to repeat the same blind starts with a complete, production-time-verified second analysis-centre product.
+
+Code, data summary and tests
+https://github.com/tilkitaha/Project-SATURN/commit/2b7253d761a62f8c511be4b3006b5049160b9f8b
+
+#OrbitalMechanics #SpaceEngineering #GNSS #Simulation #ResearchSoftware
+
+TECHNICAL FIRST COMMENT
+
+The three starts were indices 12, 24 and 36 in the pinned 5-minute fixture. Each used 9 past positions and a 30-second DOP853 maximum step. Across the four satellites, the maximum forward position errors were:
+
+19:00 — 21.29–32.69 m
+20:00 — 22.49–40.66 m
+21:00 — 25.76–41.65 m
+
+The G03/G05 minimum at 21:00 occurred at the final sampled point, 3600 s after initialization. The pairs are tens of millions of metres apart, so this is not a close-approach result. `python -m unittest discover -v` passed 49/49. The numerical test shares the same force model and does not establish operational accuracy.
+
+https://github.com/tilkitaha/Project-SATURN/blob/2b7253d761a62f8c511be4b3006b5049160b9f8b/gnss_windows.json

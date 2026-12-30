@@ -209,3 +209,7 @@ Tekrar: `python gnss_windows.py`; `python -m unittest discover -v` 49/49 geçti.
 ### Yayın kaydı — 29 Aralık 2026
 
 [İngilizce LinkedIn araştırma paylaşımı ve teknik ilk yorum](https://www.linkedin.com/feed/update/urn:li:activity:7543633280043237376/) Taha Can Tilkioğlu'nun kişisel profilinde doğrulandı. 42 saniyelik 1080×1350 araştırma videosu, özgün enstrümantal ses ve İngilizce görseller ile özel kapak yüklendi. Bu kayıt 28 Aralık sürüklenme paylaşımından farklıdır; aynı GNSS bulgusunu yeniden paylaşma. Deney verisi ve kodu [c5daccea](https://github.com/tilkitaha/Project-SATURN/commit/c5daccea6068de6b0740307ca1e502419ae9e8d0) commit'inde. Sonraki araştırma adımı yukarıdaki gibi açık.
+
+## 30 Aralık 2026 • Yayın paketi
+
+Çoklu başlangıç karşı örneği için İngilizce birinci tekil kişi gönderisi, teknik ilk yorum, 42 saniyelik 1080×1350 hareketli veri videosu, özgün ses ve sinematik kapak hazırlandı ve yerel olarak çözümlendi. Bu otomasyon çalışmasında kişisel LinkedIn tarayıcı oturumu veya bağlı LinkedIn yayın aracı mevcut değildi. Bu nedenle gönderi yayınlanmış ya da doğrulanmış olarak kaydedilmedi. Taslak [SATURN-Windows-LinkedIn-EN.txt](SATURN-Windows-LinkedIn-EN.txt) içindedir. Yayın, doğrulanabilir bir LinkedIn oturumu bağlandığında yapılmalıdır.
