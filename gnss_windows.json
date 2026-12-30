@@ -1,0 +1,114 @@
+{
+  "starts": [
+    12,
+    24,
+    36
+  ],
+  "history_positions": 9,
+  "horizon_s": 3600,
+  "integration_step_s": 30,
+  "rows": [
+    {
+      "start_epoch": 12,
+      "start_offset_s": 0,
+      "max_position_error_m": [
+        28.211807725170956,
+        32.69331411157188,
+        21.432313810749125,
+        21.28987276805179
+      ],
+      "pairs": [
+        {
+          "pair": [
+            "G01",
+            "G02"
+          ],
+          "horizon_s": 3600,
+          "sample_min_m": 45798050.97227006,
+          "sample_min_offset_s": 0,
+          "max_sample_range_error_m": 29.967955626547337,
+          "max_position_error_m": 32.69331411157188
+        },
+        {
+          "pair": [
+            "G03",
+            "G05"
+          ],
+          "horizon_s": 3600,
+          "sample_min_m": 49902963.028491706,
+          "sample_min_offset_s": 0,
+          "max_sample_range_error_m": 31.344400726258755,
+          "max_position_error_m": 21.432313810749125
+        }
+      ]
+    },
+    {
+      "start_epoch": 24,
+      "start_offset_s": 3600,
+      "max_position_error_m": [
+        30.2656339370079,
+        40.65522456447267,
+        22.486323920554355,
+        22.932653179117644
+      ],
+      "pairs": [
+        {
+          "pair": [
+            "G01",
+            "G02"
+          ],
+          "horizon_s": 3600,
+          "sample_min_m": 46066255.90210987,
+          "sample_min_offset_s": 0,
+          "max_sample_range_error_m": 18.628428258001804,
+          "max_position_error_m": 40.65522456447267
+        },
+        {
+          "pair": [
+            "G03",
+            "G05"
+          ],
+          "horizon_s": 3600,
+          "sample_min_m": 49946643.01698844,
+          "sample_min_offset_s": 0,
+          "max_sample_range_error_m": 37.66165564209223,
+          "max_position_error_m": 22.932653179117644
+        }
+      ]
+    },
+    {
+      "start_epoch": 36,
+      "start_offset_s": 7200,
+      "max_position_error_m": [
+        34.766430866776126,
+        41.65258350772058,
+        25.756040046159676,
+        26.82701132889273
+      ],
+      "pairs": [
+        {
+          "pair": [
+            "G01",
+            "G02"
+          ],
+          "horizon_s": 3600,
+          "sample_min_m": 46477360.68208523,
+          "sample_min_offset_s": 0,
+          "max_sample_range_error_m": 66.72898350656033,
+          "max_position_error_m": 41.65258350772058
+        },
+        {
+          "pair": [
+            "G03",
+            "G05"
+          ],
+          "horizon_s": 3600,
+          "sample_min_m": 49939136.95435857,
+          "sample_min_offset_s": 3600,
+          "max_sample_range_error_m": 19.76643717288971,
+          "max_position_error_m": 26.82701132889273
+        }
+      ]
+    }
+  ]
+}
