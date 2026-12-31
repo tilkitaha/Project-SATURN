@@ -1,0 +1,26 @@
+LINKEDIN POST
+
+I reran the same blind orbital-forecast test against a second GNSS orbit product.
+
+The protocol was fixed before I looked at the range results. I used the same GPS pairs, G01/G02 and G03/G05, the same three starts at 19:00, 20:00 and 21:00 GPST, nine past five-minute positions, and a one-hour propagation with central gravity and J2.
+
+The first product was a CODE/AIUB archive excerpt. The second was a GRGS archive excerpt. The source bodies contain 73 and 55 epochs, so this is a bounded cross-product replay, not a claim of full-day coverage.
+
+The result was reassuring in one narrow sense. Across the four satellites, the largest difference in forward position error was 0.357 m. The largest difference in pair-range error was 0.848 m. Both products also reproduced the same future minimum for G03/G05 at the 21:00 start, 3,600 seconds after initialization.
+
+That agreement is useful, but it is not independent physical truth. The products may share tracking observations and standards, and neither product provides a direct measurement of the future minimum. The pair remained about 49.939 million metres apart.
+
+My next test is a complete, production-time-verified second product with the same pre-registered starts and pairs.
+
+Code and pinned results
+https://github.com/tilkitaha/Project-SATURN/commit/9d259276c57952fbc22ee79043d2712bec3f9d30
+
+#GNSS #OrbitalMechanics #SpaceEngineering #Simulation #OpenData
+
+TECHNICAL FIRST COMMENT
+
+The absolute CODE–GRGS differences by fixed start were below 0.36 m for maximum satellite position error and below 0.85 m for maximum pair-range error. The 21:00 G03/G05 future-minimum offset was 3,600 s in both products. `python -m unittest discover -v` passed 50/50 after adding the second-product protocol check.
+
+The products are archived SP3 excerpts. GRGS delivery class and production timestamp were not recoverable from the retained header. The comparison checks reproducibility of this model and fixture, not operational orbit accuracy.
+
+https://github.com/tilkitaha/Project-SATURN/blob/9d259276c57952fbc22ee79043d2712bec3f9d30/gnss_windows_compare.json

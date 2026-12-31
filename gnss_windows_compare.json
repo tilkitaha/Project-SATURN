@@ -1,0 +1,101 @@
+{
+  "products": [
+    "CODE",
+    "GRGS"
+  ],
+  "starts": [
+    12,
+    24,
+    36
+  ],
+  "horizon_s": 3600,
+  "rows": [
+    {
+      "start_epoch": 12,
+      "pairs": [
+        {
+          "pair": [
+            "G01",
+            "G02"
+          ],
+          "max_position_error_delta_m": 0.09260484688337556,
+          "range_error_delta_m": -0.17493033409118652,
+          "code_min_offset_s": 0,
+          "grgs_min_offset_s": 0,
+          "code_min_m": 45798050.97227006,
+          "grgs_min_m": 45798050.989497915
+        },
+        {
+          "pair": [
+            "G03",
+            "G05"
+          ],
+          "max_position_error_delta_m": 0.13926756013960429,
+          "range_error_delta_m": -0.0046815648674964905,
+          "code_min_offset_s": 0,
+          "grgs_min_offset_s": 0,
+          "code_min_m": 49902963.028491706,
+          "grgs_min_m": 49902963.03818135
+        }
+      ]
+    },
+    {
+      "start_epoch": 24,
+      "pairs": [
+        {
+          "pair": [
+            "G01",
+            "G02"
+          ],
+          "max_position_error_delta_m": 0.2225980088144297,
+          "range_error_delta_m": 0.6199311390519142,
+          "code_min_offset_s": 0,
+          "grgs_min_offset_s": 0,
+          "code_min_m": 46066255.90210987,
+          "grgs_min_m": 46066255.918697655
+        },
+        {
+          "pair": [
+            "G03",
+            "G05"
+          ],
+          "max_position_error_delta_m": 0.18599092221964852,
+          "range_error_delta_m": -0.6485519856214523,
+          "code_min_offset_s": 0,
+          "grgs_min_offset_s": 0,
+          "code_min_m": 49946643.01698844,
+          "grgs_min_m": 49946643.02441319
+        }
+      ]
+    },
+    {
+      "start_epoch": 36,
+      "pairs": [
+        {
+          "pair": [
+            "G01",
+            "G02"
+          ],
+          "max_position_error_delta_m": -0.35214126965512804,
+          "range_error_delta_m": -0.8464494794607162,
+          "code_min_offset_s": 0,
+          "grgs_min_offset_s": 0,
+          "code_min_m": 46477360.68208523,
+          "grgs_min_m": 46477360.67551059
+        },
+        {
+          "pair": [
+            "G03",
+            "G05"
+          ],
+          "max_position_error_delta_m": -0.35709386047651037,
+          "range_error_delta_m": 0.7476309835910797,
+          "code_min_offset_s": 3600,
+          "grgs_min_offset_s": 3600,
+          "code_min_m": 49939136.95435857,
+          "grgs_min_m": 49939136.95161088
+        }
+      ]
+    }
+  ]
+}

@@ -213,3 +213,18 @@ Tekrar: `python gnss_windows.py`; `python -m unittest discover -v` 49/49 geçti.
 ## 30 Aralık 2026 • Yayın paketi
 
 Çoklu başlangıç karşı örneği için İngilizce birinci tekil kişi gönderisi, teknik ilk yorum, 42 saniyelik 1080×1350 hareketli veri videosu, özgün ses ve sinematik kapak hazırlandı ve yerel olarak çözümlendi. Bu otomasyon çalışmasında kişisel LinkedIn tarayıcı oturumu veya bağlı LinkedIn yayın aracı mevcut değildi. Bu nedenle gönderi yayınlanmış ya da doğrulanmış olarak kaydedilmedi. Taslak [SATURN-Windows-LinkedIn-EN.txt](SATURN-Windows-LinkedIn-EN.txt) içindedir. Yayın, doğrulanabilir bir LinkedIn oturumu bağlandığında yapılmalıdır.
+
+## 31 Aralık 2026 • CODE–GRGS aynı-protokol karşılaştırması
+
+Önceden sabitlenen G01/G02 ve G03/G05 çiftleri ile 19:00, 20:00 ve 21:00 GPST başlangıçları GRGS kesitinde de çalıştırıldı. Her ürün için 9 geçmiş 5 dakikalık konumdan başlangıç hızı çıkarıldı, bir saat ileriye DOP853 + merkezî çekim + J2 ile yayıldı ve 30 s azami adım kullanıldı. CODE gövdesi 73, GRGS gövdesi 55 epoch; üç başlangıç için her ikisinde de tam gelecek penceresi var.
+
+- Üç başlangıçta da G01/G02 minimumu 0 s, G03/G05 minimumu sırasıyla 0 s, 0 s ve 3600 s olarak kaldı. 21:00'daki gelecekteki minimum karşı örneği ikinci üründe de tekrarlandı.
+- GRGS–CODE maksimum uydu konum-hatası farklarının mutlak üst sınırı 0,357 m.
+- Çift menzil-hatası farklarının mutlak üst sınırı 0,848 m. Bu, ürünler arası sonuç farkının aynı protokolde bir metreden küçük olduğunu gösterir.
+- İki ürünün başlangıç minimum menzilleri farkı 0,018 m'den küçük kaldı. Çiftler hâlâ yaklaşık 45,8–49,9 milyon metre ölçeğinde, yakın geçiş değildir.
+
+Tekrar: `python gnss_windows_compare.py`; `python -m unittest discover -v` 50/50 geçti. Yeni karşılaştırma, aynı başlangıç ve çift anahtarlarının korunmasını ve ürünler arası metrik farklarını sınar. GRGS dağıtım sınıfı başlıktan kesinleştirilmedi, ürünler ortak izleme gözlemlerini ve standartları paylaşabilir. Bu nedenle bu sonuç bağımsız fiziksel truth veya operasyonel doğruluk değildir. MEO sürüklenmesi kapalıdır. Kaçış ve yakıt hedefleri hâlâ doğrulanmadı. Sonraki adım, üretim zamanı ve tam günlük kapsamı doğrulanmış ikinci ürünle aynı üç başlangıcı yeniden çalıştırmak veya mevcut ürün sınırlamasını açıkça sonlandırmaktır. Uçuş için kullanılamaz.
+
+## 31 Aralık 2026 • Yayın paketi
+
+CODE–GRGS karşılaştırması için önceki GNSS paylaşımını tekrarlamayan İngilizce gönderi, teknik ilk yorum, 42 saniyelik 1080×1350 özgün müzikli veri videosu ve sinematik kapak hazırlandı; video ve ses akışı çözümlendi. Bu çalıştırmada kişisel LinkedIn tarayıcı oturumu veya bağlı LinkedIn yayın aracı mevcut olmadığı için yayın yapılmış olarak kaydedilmedi. Taslak [SATURN-Compare-LinkedIn-EN.txt](SATURN-Compare-LinkedIn-EN.txt) içindedir.

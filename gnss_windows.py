@@ -14,8 +14,8 @@ STEP = 30
 
 def replay(data, starts=STARTS, history=HISTORY, horizon=HORIZON, step=STEP):
     data = np.asarray(data, dtype=float)
-    if data.shape != (73, 4, 3) or not np.isfinite(data).all():
-        raise ValueError("expected the pinned 73-epoch four-satellite fixture")
+    if data.ndim != 3 or data.shape[1:] != (4, 3) or not np.isfinite(data).all():
+        raise ValueError("expected a pinned four-satellite fixture")
     if not starts or any(s < history - 1 or s + horizon >= len(data) for s in starts):
         raise ValueError("start must leave history and a complete future horizon")
     if history < 3 or horizon < 1 or step <= 0:
@@ -42,7 +42,7 @@ def replay(data, starts=STARTS, history=HISTORY, horizon=HORIZON, step=STEP):
                                                              errors[1:, b].max()))))
         rows.append(dict(start_epoch=start, start_offset_s=(start-12)*300,
                          max_position_error_m=errors[1:].max(axis=0).tolist(), pairs=pairs))
-    return dict(starts=list(starts), history_positions=history, horizon_s=horizon*300,
+    return dict(epochs=len(data), starts=list(starts), history_positions=history, horizon_s=horizon*300,
                 integration_step_s=step, rows=rows)
 
 
