@@ -1,0 +1,38 @@
+[
+  {
+    "path": "COD0MGXFIN_20211180000_01D_05M_ORB.SP3",
+    "header_epochs": 289,
+    "body_epochs": 73,
+    "interval_s": 300.0,
+    "first_utc": "2021-04-28T18:00:00",
+    "last_utc": "2021-04-29T00:00:00",
+    "contiguous": true,
+    "expected_daily_epochs": 289,
+    "header_body_match": false,
+    "complete_daily": false,
+    "selected": [
+      "G01",
+      "G02",
+      "G03",
+      "G05"
+    ]
+  },
+  {
+    "path": "grg21553.sp3",
+    "header_epochs": 288,
+    "body_epochs": 55,
+    "interval_s": 300.0,
+    "first_utc": "2021-04-28T18:00:00",
+    "last_utc": "2021-04-28T22:30:00",
+    "contiguous": true,
+    "expected_daily_epochs": 289,
+    "header_body_match": false,
+    "complete_daily": false,
+    "selected": [
+      "G01",
+      "G02",
+      "G03",
+      "G05"
+    ]
+  }
+]

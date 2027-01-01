@@ -228,3 +228,9 @@ Tekrar: `python gnss_windows_compare.py`; `python -m unittest discover -v` 50/50
 ## 31 Aralık 2026 • Yayın paketi
 
 CODE–GRGS karşılaştırması için önceki GNSS paylaşımını tekrarlamayan İngilizce gönderi, teknik ilk yorum, 42 saniyelik 1080×1350 özgün müzikli veri videosu ve sinematik kapak hazırlandı; video ve ses akışı çözümlendi. Bu çalıştırmada kişisel LinkedIn tarayıcı oturumu veya bağlı LinkedIn yayın aracı mevcut olmadığı için yayın yapılmış olarak kaydedilmedi. Taslak [SATURN-Compare-LinkedIn-EN.txt](SATURN-Compare-LinkedIn-EN.txt) içindedir.
+
+## 1 Ocak 2027 • SP3 kapsam denetimi
+
+Tam günlük ürün bekleyen adım için `sp3_audit.py` eklendi. Denetleyici SP3 başlık epoch sayısını, gerçek gövde epoch sayısını, aralığı, ardışıklığı ve G01/G02/G03/G05 kayıt bütünlüğünü kontrol ediyor. Pinned CODE dosyası başlıkta 289, gövdede 73 epoch içeriyor ve 18:00–00:00 UTC arasında ardışık. Pinned GRGS dosyası başlıkta 288, gövdede 55 epoch içeriyor ve 18:00–22:30 UTC arasında ardışık. İki dosya da 300 s aralıklı, fakat `complete_daily=false` ve başlık-gövde eşleşmesi yok.
+
+Bu denetim, kesitlerin tam günlük ürün gibi yanlış yorumlanmasını kod seviyesinde engelleyen bir sınır koyuyor. `python sp3_audit.py` ile tekrar edilir. `python -m unittest discover -v` sonucu 53/53 geçti. Yeni testler eksik EOF, seçilen uydu kayıtları, bozuk metadata ve iki pinned kaynağın gerçek kapsamını kapsıyor. Yeni bilimsel doğruluk iddiası yok. Sonraki adım, tam günlük ve üretim zamanı doğrulanmış ikinci ürün baytları bulunana kadar mevcut ürünlerle yapılan sonucun kapsamını bu açık kesit sınırıyla korumak. Uçuş için kullanılamaz.
