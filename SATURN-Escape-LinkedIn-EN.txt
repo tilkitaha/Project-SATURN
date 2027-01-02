@@ -1,0 +1,24 @@
+LINKEDIN POST
+
+I separated the escape calculation from the close-approach simulator and checked it with two numerical integrators.
+
+For a circular two-body orbit at a 6,778,137 m radius, the analytic parabolic threshold is 3,176.4208 m/s of instantaneous delta-v. With a 500 kg vehicle and a 220 s specific impulse, the ideal Tsiolkovsky calculation gives 385.301 kg of propellant.
+
+I tested the threshold at −0.01 m/s, exactly at the threshold, and +0.01 m/s. The specific energy changed from −108.45 J/kg to +108.45 J/kg across that narrow bracket.
+
+Then I propagated each case for 7,200 seconds with a two-body point-mass model. DOP853 and RK45 agreed on final specific energy to better than 3e−7 J/kg with a 5-second maximum step.
+
+That agreement checks the implementation. It does not turn the result into a mission estimate. There is no atmosphere, J2, third body, guidance loss, finite-burn model, tank constraint or real vehicle data here.
+
+My next test is to add J2 and the project’s offline drag model as a sensitivity study, then compare fuel cost against post-escape synthetic encounter distance.
+
+Code and reproducible result
+https://github.com/tilkitaha/Project-SATURN/commit/bcf87a5b10d129f51cec2117f564b63709e74615
+
+#OrbitalMechanics #SpaceEngineering #Simulation #RocketScience #ResearchSoftware
+
+TECHNICAL FIRST COMMENT
+
+The threshold is computed from specific orbital energy. At 3,176.4208001 m/s, floating-point energy was −7.45e−9 J/kg, so the classifier uses a 1e−6 J/kg numerical boundary tolerance. DOP853 and RK45 used the same two-body acceleration, 7,200 s duration and 5 s maximum step. The largest observed energy drift was 2.12e−7 J/kg. `python -m unittest discover -v` passed 57/57.
+
+This is a numerical cross-check, not an operational escape calculation.

@@ -234,3 +234,11 @@ CODE–GRGS karşılaştırması için önceki GNSS paylaşımını tekrarlamaya
 Tam günlük ürün bekleyen adım için `sp3_audit.py` eklendi. Denetleyici SP3 başlık epoch sayısını, gerçek gövde epoch sayısını, aralığı, ardışıklığı ve G01/G02/G03/G05 kayıt bütünlüğünü kontrol ediyor. Pinned CODE dosyası başlıkta 289, gövdede 73 epoch içeriyor ve 18:00–00:00 UTC arasında ardışık. Pinned GRGS dosyası başlıkta 288, gövdede 55 epoch içeriyor ve 18:00–22:30 UTC arasında ardışık. İki dosya da 300 s aralıklı, fakat `complete_daily=false` ve başlık-gövde eşleşmesi yok.
 
 Bu denetim, kesitlerin tam günlük ürün gibi yanlış yorumlanmasını kod seviyesinde engelleyen bir sınır koyuyor. `python sp3_audit.py` ile tekrar edilir. `python -m unittest discover -v` sonucu 53/53 geçti. Yeni testler eksik EOF, seçilen uydu kayıtları, bozuk metadata ve iki pinned kaynağın gerçek kapsamını kapsıyor. Yeni bilimsel doğruluk iddiası yok. Sonraki adım, tam günlük ve üretim zamanı doğrulanmış ikinci ürün baytları bulunana kadar mevcut ürünlerle yapılan sonucun kapsamını bu açık kesit sınırıyla korumak. Uçuş için kullanılamaz.
+
+## 2 Ocak 2027 • Kaçış eşiği ve yakıt hesabının bağımsız integratör kontrolü
+
+`escape_check.py`, mevcut yakın geçiş taramasından ayrı bir iki-cisimli kaçış testi ekliyor. 6778137 m yarıçaplı dairesel yörüngede analitik parabolik eşik 3176,420800 m/s. 500 kg araç ve 220 s özgül itki varsayımıyla Tsiolkovsky hesabı 385300,731 g itici yakıt veriyor. Eşiğin −0,01 m/s altında özgül enerji −108,45 J/kg, +0,01 m/s üstünde +108,45 J/kg oldu. Eşik toleransı 1e−6 J/kg ile sınırlı.
+
+DOP853 ve RK45, 7200 s boyunca iki-cisimli merkezi çekimde 5 s azami adımla karşılaştırıldı. En büyük enerji korunumu sapmaları sırasıyla 2,02e−7 ve 2,12e−7 J/kg, integratörler arası son enerji farkı 2,61e−7 J/kg. `python escape_check.py` ile tekrar edilir. Tüm testler 57/57 geçti.
+
+Bu, gerçek kaçış manevrası veya yakıt kapasitesi değildir. Atmosfer, J2, üçüncü cisimler, kütle değişiminin yörüngeye etkisi, yönlendirme, kayıplar ve görev kısıtları modellenmedi. Sonraki adım, bu analitik eşiği J2 + sürüklenme modeline yalnızca offline duyarlılık testi olarak bağlamak ve kaçış sonrası sentetik cisim taramasında yakıt/mesafe Pareto tablosu üretmek. Uçuş için kullanılamaz.

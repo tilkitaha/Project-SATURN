@@ -1,0 +1,35 @@
+{
+  "radius_m": 6778137.0,
+  "circular_speed_m_s": 7668.558175407055,
+  "threshold_dv_m_s": 3176.4208001006773,
+  "threshold_fuel_g": 385300.7312451983,
+  "cases": [
+    {
+      "dv_m_s": 3176.410800100677,
+      "fuel_g": 385300.19960440265,
+      "escaped": false,
+      "energy_j_kg": -108.44973976165056,
+      "dop853_energy_error_j_kg": 2.0116567611694336e-07,
+      "rk45_energy_error_j_kg": 1.7508864402770996e-07,
+      "integrator_final_energy_delta_j_kg": -2.60770320892334e-08
+    },
+    {
+      "dv_m_s": 3176.4208001006773,
+      "fuel_g": 385300.7312451983,
+      "escaped": true,
+      "energy_j_kg": -7.450580596923828e-09,
+      "dop853_energy_error_j_kg": 8.754432201385498e-08,
+      "rk45_energy_error_j_kg": 3.5390257835388184e-08,
+      "integrator_final_energy_delta_j_kg": -5.21540641784668e-08
+    },
+    {
+      "dv_m_s": 3176.4308001006775,
+      "fuel_g": 385301.26288352965,
+      "escaped": true,
+      "energy_j_kg": 108.44983975589275,
+      "dop853_energy_error_j_kg": -4.842877388000488e-08,
+      "rk45_energy_error_j_kg": 2.123415470123291e-07,
+      "integrator_final_energy_delta_j_kg": 2.60770320892334e-07
+    }
+  ]
+}
